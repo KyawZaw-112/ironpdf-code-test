@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- SEO Meta Tags -->
+  <title>IronPDF for C++ — Beta Software Program</title>
+  <meta name="description" content="IronPDF for C++ is a powerful PDF generation and manipulation library for C++ developers. Join the beta program for early access.">
+  <meta name="keywords" content="IronPDF, C++, PDF library, beta program, PDF generation, C++ PDF">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="IronPDF for C++ — Beta Software Program">
+  <meta property="og:description" content="IronPDF for C++ is a powerful PDF generation and manipulation library for C++ developers. Join the beta program for early access.">
+  <meta property="og:type"        content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="IronPDF for C++ — Beta Software Program">
+  <meta name="twitter:description" content="IronPDF for C++. Join the beta program for early access.">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <!-- Google Fonts: Barlow -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+/* ==========================================================================
+   IronPDF for C++ — Embedded Stylesheet (Standalone Preview)
+   ========================================================================== */
+:root {
+  --bg-dark:        #1a0a2e;
+  --bg-mid:         #2d1b4e;
+  --bg-light-strip: #4a3568;
+  --bg-features:    #231440;
+  --bg-why:         #1e1035;
+  --bg-card:        #2a1645;
+  --bg-card-border: #3d2660;
+  --text-white:     #ffffff;
+  --text-muted:     #c4b8d8;
+  --text-body:      #d0c4e0;
+  --accent-pink:    #e91e8c;
+  --accent-teal:    #4ecdc4;
+  --accent-purple-light: #b39ddb;
+  --font-brand:     'Barlow', 'Arial Black', sans-serif;
+  --font-body:      'Barlow', Arial, sans-serif;
+  --section-py:     80px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-dark);
+  color: var(--text-white);
+  margin: 0; padding: 0;
+  overflow-x: hidden;
+  font-size: 15px;
+  line-height: 1.6;
+}
+img { max-width: 100%; height: auto; }
+a { text-decoration: none; }
+
+/* NAV */
+.site-nav { background-color: #0f0520; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.site-nav .navbar { padding: 10px 0; min-height: 44px; }
+.site-nav .navbar-brand { font-family: var(--font-brand); font-weight: 700; font-size: 13px; letter-spacing: 0.12em; color: var(--text-white) !important; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.site-nav .nav-link { font-family: var(--font-brand); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-white) !important; padding: 8px 16px !important; transition: color 0.2s; }
+.site-nav .nav-link:hover { color: var(--accent-pink) !important; }
+.site-nav .navbar-toggler { border-color: rgba(255,255,255,0.3); }
+.site-nav .navbar-toggler-icon { filter: invert(1); }
+
+/* HERO */
+.hero-section { background-color: var(--bg-dark); position: relative; overflow: hidden; padding: 60px 0 0; min-height: 320px; }
+.hero-ribbons { position: absolute; top: -10px; right: -20px; width: 340px; height: 300px; pointer-events: none; }
+.ribbon { position: absolute; border-radius: 4px; transform-origin: center; }
+.ribbon-teal  { width:280px; height:52px; background:linear-gradient(135deg,#4a9b9b,#2d7878); top:40px;  right:-60px; transform:rotate(-35deg); opacity:0.85; }
+.ribbon-gold  { width:260px; height:52px; background:linear-gradient(135deg,#c9a227,#a07b10); top:100px; right:-40px; transform:rotate(-35deg); opacity:0.9; }
+.ribbon-pink  { width:240px; height:52px; background:linear-gradient(135deg,#c0395a,#8f1f3a); top:158px; right:-20px; transform:rotate(-35deg); opacity:0.9; }
+
+.cpp-badge { position:absolute; top:30px; right:180px; width:130px; z-index:5; }
+.cpp-badge-inner { background:linear-gradient(145deg,#1565c0,#0d47a1); border-radius:12px; padding:16px; text-align:center; box-shadow:0 8px 32px rgba(0,0,0,0.4); }
+.cpp-badge-inner .cpp-ext { background:#1565c0; color:white; font-weight:800; font-size:13px; letter-spacing:0.05em; padding:4px 12px; border-radius:4px; margin-top:6px; display:inline-block; }
+
+.hero-logo { display:flex; align-items:center; gap:10px; margin-bottom:24px; }
+.hero-logo-text { font-family:var(--font-brand); font-size:22px; font-weight:800; color:var(--text-white); letter-spacing:-0.01em; }
+.hero-logo-text .text-pink { color:var(--accent-pink); }
+.hero-for { font-size:14px; font-weight:400; color:var(--text-muted); letter-spacing:0.02em; }
+.hero-eyebrow { font-size:13px; font-weight:600; color:var(--text-white); margin-bottom:10px; }
+.hero-title { font-family:var(--font-brand); font-size:clamp(28px,4vw,42px); font-weight:800; color:var(--text-white); line-height:1.1; margin-bottom:6px; letter-spacing:-0.02em; }
+.hero-subtitle { font-family:var(--font-brand); font-size:clamp(24px,3.5vw,36px); font-weight:700; color:var(--accent-purple-light); line-height:1.2; margin-bottom:16px; }
+.hero-coming-soon { font-size:12px; color:var(--text-muted); font-style:italic; }
+
+/* SIGNUP STRIP */
+.signup-strip { background:linear-gradient(135deg,#4a2d7a 0%,#6b3d9a 50%,#5a3585 100%); padding:48px 0 40px; position:relative; overflow:hidden; }
+.signup-strip::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.15); }
+.signup-strip .container { position:relative; z-index:1; }
+.signup-heading { font-family:var(--font-brand); font-size:clamp(26px,3.5vw,36px); font-weight:800; color:var(--text-white); margin-bottom:4px; }
+.signup-subheading { font-size:15px; font-weight:600; color:var(--text-white); margin-bottom:24px; }
+
+.signup-form-row { display:flex; gap:0; max-width:480px; border-radius:50px; overflow:hidden; background:rgba(255,255,255,0.95); box-shadow:0 4px 20px rgba(0,0,0,0.25); }
+.signup-form-row .email-input { flex:1; border:none; outline:none; padding:14px 24px; font-size:14px; color:#444; background:transparent; font-family:var(--font-body); }
+.signup-form-row .email-input::placeholder { color:#aaa; }
+.btn-signup { background:linear-gradient(135deg,#e91e8c,#c2185b); color:white; border:none; padding:14px 28px; font-size:14px; font-weight:700; cursor:pointer; white-space:nowrap; font-family:var(--font-brand); letter-spacing:0.02em; transition:background 0.2s,transform 0.1s; border-radius:50px; display:flex; align-items:center; gap:6px; }
+.btn-signup:hover { background:linear-gradient(135deg,#f02898,#d81b60); transform:translateY(-1px); }
+.btn-signup:active { transform:translateY(0); }
+
+.coming-soon-strip { margin-top:20px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.badge-coming-soon { background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.35); color:var(--text-white); font-size:11px; font-weight:600; padding:4px 12px; border-radius:50px; letter-spacing:0.05em; }
+.coming-soon-strip .strip-text { font-size:12px; color:rgba(255,255,255,0.85); }
+.coming-soon-strip .lang-highlight { font-weight:700; color:var(--text-white); }
+
+/* FEATURES */
+.features-section { background-color:var(--bg-features); padding:var(--section-py) 0 60px; }
+.features-heading-wrap { text-align:center; margin-bottom:40px; position:relative; display:inline-flex; align-items:center; gap:12px; }
+.features-title { font-family:var(--font-brand); font-size:clamp(26px,3vw,36px); font-weight:800; color:var(--text-white); margin:0; }
+.badge-teal { background:var(--accent-teal); color:#1a1a2e; font-size:9px; font-weight:800; padding:4px 8px; border-radius:50px; letter-spacing:0.08em; text-transform:uppercase; line-height:1.2; white-space:nowrap; }
+.features-bullets { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; margin-bottom:52px; padding:0 16px; }
+.feature-bullet { display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--text-body); max-width:220px; }
+.feature-bullet .bullet-hash { color:var(--accent-pink); font-weight:800; font-size:16px; line-height:1.2; flex-shrink:0; }
+.features-description { max-width:760px; margin:0 auto; color:var(--text-body); font-size:14px; line-height:1.75; }
+.features-description p { margin-bottom:20px; }
+.features-description strong { color:var(--text-white); }
+
+/* WHY */
+.why-section { background-color:var(--bg-why); padding:var(--section-py) 0; }
+.why-icon-wrap { display:flex; align-items:center; justify-content:center; }
+.icon-html { background:linear-gradient(145deg,#e44d26,#f16529); border-radius:8px; width:72px; height:72px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:11px; color:white; flex-direction:column; box-shadow:0 4px 16px rgba(0,0,0,0.3); position:relative; z-index:3; }
+.icon-html .num { font-size:22px; font-weight:900; line-height:1; }
+.icon-html .ext-label { font-size:10px; font-weight:700; letter-spacing:0.05em; }
+.icon-arrow { width:36px; height:36px; background:linear-gradient(135deg,#ffd700,#ffa000); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#333; font-size:16px; font-weight:900; z-index:4; margin:0 -4px; box-shadow:0 2px 10px rgba(0,0,0,0.3); }
+.icon-gear { background:linear-gradient(145deg,#5c6bc0,#3949ab); border-radius:50%; width:48px; height:48px; display:flex; align-items:center; justify-content:center; color:white; font-size:20px; z-index:3; margin:0 -4px; box-shadow:0 4px 16px rgba(0,0,0,0.3); }
+.icon-pdf { background:linear-gradient(145deg,#e53935,#b71c1c); border-radius:8px; width:72px; height:72px; display:flex; align-items:center; justify-content:center; font-weight:900; color:white; flex-direction:column; box-shadow:0 4px 16px rgba(0,0,0,0.3); z-index:3; }
+.icon-pdf .ext-label { font-size:11px; font-weight:800; letter-spacing:0.04em; }
+.why-title { font-family:var(--font-brand); font-size:clamp(24px,3vw,34px); font-weight:800; color:var(--text-white); margin-bottom:20px; line-height:1.2; }
+.why-title .highlight { color:var(--accent-purple-light); }
+.why-body { font-size:14px; color:var(--text-body); line-height:1.75; }
+.why-body p { margin-bottom:16px; }
+
+/* EARLY ACCESS */
+.early-access-section { background-color:var(--bg-mid); padding:var(--section-py) 0; }
+.early-access-section .section-heading { font-family:var(--font-brand); font-size:clamp(24px,3vw,36px); font-weight:800; color:var(--text-white); margin-bottom:20px; }
+.early-access-section .section-heading .highlight { color:var(--accent-purple-light); }
+.early-access-description { font-size:14px; color:var(--text-body); line-height:1.75; max-width:760px; margin-bottom:40px; }
+.product-cards-row { display:flex; gap:20px; flex-wrap:wrap; }
+.product-card { background:var(--bg-card); border:1px solid var(--bg-card-border); border-radius:10px; padding:20px 24px; display:flex; align-items:center; gap:20px; flex:1; min-width:220px; transition:border-color 0.2s,box-shadow 0.2s; }
+.product-card:hover { border-color:var(--accent-pink); box-shadow:0 4px 20px rgba(233,30,140,0.15); }
+.badge-status { font-size:10px; font-weight:700; padding:5px 10px; border-radius:50px; white-space:nowrap; letter-spacing:0.04em; }
+.badge-status.released { background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3); color:var(--text-white); }
+.badge-status.coming-soon { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:var(--text-muted); }
+.product-card-name { font-family:var(--font-brand); font-weight:800; font-size:15px; color:var(--text-white); line-height:1.1; letter-spacing:-0.01em; }
+.product-card-platform { font-size:12px; color:var(--text-muted); font-weight:400; }
+
+/* BOTTOM SIGNUP */
+.bottom-signup-section { background-color:var(--bg-dark); padding:var(--section-py) 0; text-align:center; }
+.bottom-signup-section .section-heading { font-family:var(--font-brand); font-size:clamp(22px,3vw,32px); font-weight:800; color:var(--text-white); margin-bottom:32px; }
+.bottom-signup-section .section-heading .highlight { color:var(--accent-purple-light); }
+.bottom-signup-form { display:flex; gap:0; max-width:480px; margin:0 auto; border-radius:50px; overflow:hidden; background:rgba(255,255,255,0.95); box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.bottom-signup-form .email-input { flex:1; border:none; outline:none; padding:14px 24px; font-size:14px; color:#444; background:transparent; font-family:var(--font-body); }
+.bottom-signup-form .email-input::placeholder { color:#aaa; }
+.bottom-signup-form .btn-signup { border-radius:50px; }
+
+.form-feedback { margin-top:12px; font-size:13px; font-weight:600; display:none; }
+.form-feedback.success { color:#81c784; }
+.form-feedback.error   { color:#ef9a9a; }
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .cpp-badge { right:100px; width:100px; top:20px; }
+  .hero-ribbons { width:240px; }
+  .features-bullets { gap:28px; }
+}
+@media (max-width: 767px) {
+  .hero-section { padding:40px 0 0; min-height:auto; }
+  .cpp-badge { position:relative; top:auto; right:auto; width:100px; margin:24px auto 0; display:block; }
+  .hero-ribbons { display:none; }
+  .signup-form-row, .bottom-signup-form { flex-direction:column; border-radius:12px; max-width:100%; overflow:visible; background:transparent; box-shadow:none; gap:10px; }
+  .signup-form-row .email-input, .bottom-signup-form .email-input { border-radius:50px; background:rgba(255,255,255,0.95); padding:14px 24px; width:100%; }
+  .product-cards-row { flex-direction:column; }
+  .product-card { min-width:unset; }
+  .features-bullets { flex-direction:column; gap:16px; align-items:flex-start; }
+}
+@media (max-width: 480px) {
+  .hero-title { font-size:26px; }
+  .hero-subtitle { font-size:22px; }
+  .features-heading-wrap { flex-direction:column; align-items:center; gap:8px; }
+  .coming-soon-strip { flex-direction:column; align-items:flex-start; gap:8px; }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="container">
+        <div class="navbar navbar-expand-lg">
+          <a class="navbar-brand" href="/" aria-label="IronSoftware home">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="20" height="20" rx="3" fill="#e91e8c"/>
+              <text x="3" y="14" font-size="9" font-weight="900" fill="white" font-family="Arial">PDF</text>
+            </svg>
+            IRONSOFTWARE
+          </a>
+          <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Products</a>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item" href="#">IronPDF</a></li>
+                  <li><a class="dropdown-item" href="#">IronOCR</a></li>
+                  <li><a class="dropdown-item" href="#">IronWord</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Career</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-ribbons" aria-hidden="true">
+        <div class="ribbon ribbon-teal"></div>
+        <div class="ribbon ribbon-gold"></div>
+        <div class="ribbon ribbon-pink"></div>
+      </div>
+      <div class="cpp-badge" aria-hidden="true">
+        <div class="cpp-badge-inner">
+          <svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" aria-label="C++ logo">
+            <circle cx="30" cy="30" r="28" fill="#1565c0"/>
+            <text x="50%" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="white" font-family="Arial">C++</text>
+          </svg>
+          <div class="cpp-ext">.CPP</div>
+        </div>
+      </div>
+      <div class="container pb-5">
+        <div class="row">
+          <div class="col-lg-7 col-md-8">
+            <div class="hero-logo" role="img" aria-label="IronPDF for C++">
+              <svg width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="36" height="36" rx="6" fill="#e91e8c"/>
+                <text x="4" y="24" font-size="13" font-weight="900" fill="white" font-family="Arial">PDF</text>
+              </svg>
+              <span class="hero-logo-text">
+                <strong>IRON</strong><span class="text-pink">PDF</span>
+                <span class="hero-for ms-2">for C++</span>
+              </span>
+            </div>
+            <p class="hero-eyebrow">Building on the success of IronPDF for .NET</p>
+            <h1 id="hero-title" class="hero-title">Beta Software Program</h1>
+            <h2 class="hero-subtitle">IronPDF for C++</h2>
+            <p class="hero-coming-soon">Coming soon</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNUP STRIP -->
+    <section class="signup-strip" aria-labelledby="signup-heading">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-7">
+            <h2 id="signup-heading" class="signup-heading">Be one of the first</h2>
+            <p class="signup-subheading">Sign up NOW to get early access!</p>
+            <form id="heroSignupForm" class="signup-form-row" novalidate aria-label="Email signup form">
+              <label for="heroEmailInput" class="visually-hidden">Email address</label>
+              <input type="email" id="heroEmailInput" name="email" class="email-input" placeholder="Enter email address" autocomplete="email" required aria-required="true" aria-describedby="heroFeedback">
+              <button type="submit" class="btn-signup" aria-label="Sign up for early access">
+                Sign up now <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </form>
+            <div id="heroFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+            <div class="coming-soon-strip" aria-label="Upcoming language support">
+              <span class="badge-coming-soon"># Coming Soon</span>
+              <span class="strip-text">
+                IronPDF Beta Program also coming soon for
+                <strong class="lang-highlight">Python</strong> |
+                <strong class="lang-highlight">Node.JS</strong> |
+                <strong class="lang-highlight">Java</strong>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="text-center mb-2">
+          <div class="features-heading-wrap d-inline-flex align-items-center gap-3">
+            <h2 id="features-title" class="features-title">IronPDF for C++</h2>
+            <span class="badge-teal" aria-label="Status: Coming soon">COMING SOON</span>
+          </div>
+        </div>
+        <div class="features-bullets" role="list" aria-label="Key features">
+          <div class="feature-bullet" role="listitem">
+            <span class="bullet-hash" aria-hidden="true">#</span>
+            <span>Generate PDFs from HTML in C++</span>
+          </div>
+          <div class="feature-bullet" role="listitem">
+            <span class="bullet-hash" aria-hidden="true">#</span>
+            <span>Combine, split, and modify PDFs quickly in C++</span>
+          </div>
+          <div class="feature-bullet" role="listitem">
+            <span class="bullet-hash" aria-hidden="true">#</span>
+            <span>Extract text and images from PDFs using C++</span>
+          </div>
+        </div>
+        <div class="features-description">
+          <p>The new <strong>IronPDF library for C++</strong> will enhance the C++ developer's tool set with robust PDF generation and conversion capabilities. Developers will be able to generate new PDFs from HTML content (from text or from URL), as well as to combine, split, extract, and modify content from existing PDFs.</p>
+          <p><strong>IronPDF for C++</strong> will help developers create C++ applications that can do all of these PDF processing tasks and more, with speed, precision, control, and excellence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY SECTION -->
+    <section class="why-section" aria-labelledby="why-title">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-4 col-md-5">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <div class="d-flex align-items-center">
+                <div class="icon-html">
+                  <span class="num">5</span>
+                  <span class="ext-label">.HTML</span>
+                </div>
+                <div class="icon-arrow mx-1"><i class="bi bi-arrow-right"></i></div>
+                <div class="icon-gear mx-1"><i class="bi bi-gear-fill"></i></div>
+                <div class="icon-arrow mx-1"><i class="bi bi-arrow-right"></i></div>
+                <div class="icon-pdf">
+                  <i class="bi bi-file-earmark-pdf" style="font-size:24px;"></i>
+                  <span class="ext-label">.PDF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8 col-md-7">
+            <h2 id="why-title" class="why-title">
+              Why make a <span class="highlight">C++ PDF Library</span>
+            </h2>
+            <div class="why-body">
+              <p>C++ is one of the most popular, oldest, and important programming languages in use, being the language of choice in low-level systems and network programming and other domains where performance is critical.</p>
+              <p>The release of IronPDF for C++ will aid developers in building performant applications that can carry out PDF-related processing tasks</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EARLY ACCESS SECTION -->
+    <section class="early-access-section" aria-labelledby="early-access-title">
+      <div class="container">
+        <h2 id="early-access-title" class="section-heading">
+          Early Access to <span class="highlight">C++ PDF Library</span>
+        </h2>
+        <p class="early-access-description">
+          Joining the early access program will allow you to collaborate closely with our engineering team. You will be playing a key role in the development process as you share your early experiences using the C++ PDF library before its official launch. Your continual feedback after we release the library will be immensely helpful as we release new features and improve on existing features.
+        </p>
+        <div class="product-cards-row" role="list" aria-label="IronPDF product availability">
+          <article class="product-card" role="listitem">
+            <span class="badge-status released"># Released</span>
+            <div>
+              <div class="product-card-name">IRONPDF</div>
+              <div class="product-card-platform">for Java</div>
+            </div>
+          </article>
+          <article class="product-card" role="listitem">
+            <span class="badge-status coming-soon"># Coming Soon</span>
+            <div>
+              <div class="product-card-name">IRONPDF</div>
+              <div class="product-card-platform">for Python</div>
+            </div>
+          </article>
+          <article class="product-card" role="listitem">
+            <span class="badge-status coming-soon"># Coming Soon</span>
+            <div>
+              <div class="product-card-name">IRONPDF</div>
+              <div class="product-card-platform">for NodeJS</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM SIGNUP SECTION -->
+    <section class="bottom-signup-section" aria-labelledby="bottom-signup-title">
+      <div class="container">
+        <h2 id="bottom-signup-title" class="section-heading">
+          Sign up to our <span class="highlight">Beta Program</span>
+        </h2>
+        <form id="bottomSignupForm" class="bottom-signup-form" novalidate aria-label="Beta program signup form">
+          <label for="bottomEmailInput" class="visually-hidden">Email address</label>
+          <input type="email" id="bottomEmailInput" name="email" class="email-input" placeholder="Enter email address" autocomplete="email" required aria-required="true" aria-describedby="bottomFeedback">
+          <button type="submit" class="btn-signup" aria-label="Sign up for the beta program">
+            Sign up now <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+        <div id="bottomFeedback" class="form-feedback" role="alert" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-4" style="background:#0f0520; border-top:1px solid rgba(255,255,255,0.05);">
+    <div class="container">
+      <p class="text-center mb-0" style="font-size:12px; color:#7b6c96;">
+        &copy; 2025 Iron Software. All rights reserved.
+        <span class="ms-3">
+          <a href="#" style="color:#7b6c96;" aria-label="Privacy Policy">Privacy Policy</a>
+          &nbsp;|&nbsp;
+          <a href="#" style="color:#7b6c96;" aria-label="Terms of Service">Terms of Service</a>
+        </span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+
+  <script>
+(function () {
+  'use strict';
+
+  function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim()); }
+
+  function showFeedback(el, msg, type) {
+    el.textContent = msg;
+    el.className = 'form-feedback ' + type;
+    el.style.display = 'block';
+    setTimeout(function() { el.style.display = 'none'; }, 5000);
+  }
+
+  function handleSignup(form, input, feedback) {
+    var email = input.value.trim();
+    if (!email) { showFeedback(feedback, 'Please enter your email address.', 'error'); input.focus(); return; }
+    if (!isValidEmail(email)) { showFeedback(feedback, 'Please enter a valid email address.', 'error'); input.focus(); return; }
+    /* Simulate success for standalone preview */
+    showFeedback(feedback, "You're on the list! We'll be in touch.", 'success');
+    input.value = '';
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    var heroForm     = document.getElementById('heroSignupForm');
+    var heroInput    = document.getElementById('heroEmailInput');
+    var heroFeedback = document.getElementById('heroFeedback');
+    if (heroForm) heroForm.addEventListener('submit', function(e) { e.preventDefault(); handleSignup(heroForm, heroInput, heroFeedback); });
+
+    var bottomForm     = document.getElementById('bottomSignupForm');
+    var bottomInput    = document.getElementById('bottomEmailInput');
+    var bottomFeedback = document.getElementById('bottomFeedback');
+    if (bottomForm) bottomForm.addEventListener('submit', function(e) { e.preventDefault(); handleSignup(bottomForm, bottomInput, bottomFeedback); });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var target = document.querySelector(link.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  });
+})();
+  </script>
+</body>
+</html>
